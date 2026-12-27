@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Project Zero</title>
-  <meta name="description" content="Project Zero — Open-source Windows 11 ISO customizer (Zero Builder) and companion updater/tweak manager (Project Zero Control).">
+  <meta name="description" content="Project Zero — Open-source Windows 11 ISO customizer (Zero Builder), updater/tweak manager (Project Zero Control), and desktop companion (ZERO AURA).">
   <meta name="theme-color" content="#0A0B0F">
   <meta name="application-name" content="Project Zero">
   <link rel="canonical" href="https://soimulauriu2.github.io/">
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="Project Zero">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Project Zero">
-  <meta property="og:description" content="Project Zero — Open-source Windows 11 ISO customizer (Zero Builder) and companion updater/tweak manager (Project Zero Control).">
+  <meta property="og:description" content="Project Zero — Open-source Windows 11 ISO customizer (Zero Builder), updater/tweak manager (Project Zero Control), and desktop companion (ZERO AURA).">
   <meta property="og:url" content="https://soimulauriu2.github.io/">
   <meta property="og:image" content="https://soimulauriu2.github.io/social-preview.png">
   <meta property="og:image:width" content="1280">
@@ -25,7 +25,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Project Zero">
-  <meta name="twitter:description" content="Project Zero — Open-source Windows 11 ISO customizer (Zero Builder) and companion updater/tweak manager (Project Zero Control).">
+  <meta name="twitter:description" content="Project Zero — Open-source Windows 11 ISO customizer (Zero Builder), updater/tweak manager (Project Zero Control), and desktop companion (ZERO AURA).">
   <meta name="twitter:image" content="https://soimulauriu2.github.io/social-preview.png">
 
   <script type="application/ld+json">
@@ -66,7 +66,7 @@
     }
     main {
       width: 100%;
-      max-width: 780px;
+      max-width: 1040px;
     }
     .brand {
       display: flex;
@@ -94,7 +94,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
     .card {
@@ -173,7 +173,7 @@
     footer a:hover {
       color: var(--ink);
     }
-    @media (max-width: 640px) {
+    @media (max-width: 820px) {
       .grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -184,7 +184,7 @@
       <img src="https://soimulauriu2.github.io/logo.svg" alt="Project Zero logo" width="44" height="44">
       <h1>Project Zero</h1>
     </div>
-    <p class="lead">Open-source Windows 11 ISO customizer (Zero Builder) and companion updater &amp; tweak manager (Project Zero Control) built by SoimulAuriu.</p>
+    <p class="lead">Open-source Windows 11 ISO customizer (Zero Builder), companion updater &amp; tweak manager (Project Zero Control), and optional desktop companion (ZERO AURA) built by SoimulAuriu.</p>
 
     <div class="grid">
       <section class="card">
@@ -202,6 +202,15 @@
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/SoimulAuriu2/project-zero-control/releases/latest">Latest release</a>
           <a class="btn" href="https://github.com/SoimulAuriu2/project-zero-control">GitHub</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>ZERO AURA &mdash; Desktop Companion</h2>
+        <p>Optional, per-user Windows 11 desktop companion with zero explorer.exe DLL injection: frosted Floating Dock, Custom Start Menu, 9 widgets, and snapshot rollback.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://soimulauriu2.github.io/project-zero/#aura">Explore ZERO AURA</a>
+          <a class="btn" href="https://github.com/SoimulAuriu2/project-zero-aura">GitHub</a>
         </div>
       </section>
     </div>
