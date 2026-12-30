@@ -111,6 +111,23 @@
       background: var(--surface-hover);
       border-color: #323A4E;
     }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ver-pill {
+      flex-shrink: 0;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #0E1118;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
     .card h2 {
       margin: 0;
       font-size: 1.12rem;
@@ -188,7 +205,10 @@
 
     <div class="grid">
       <section class="card">
-        <h2>Project Zero — Windows 11 ISO Customizer</h2>
+        <div class="card-head">
+          <h2>Project Zero — Windows 11 ISO Customizer</h2>
+          <span class="ver-pill" data-repo-ver="project-zero">v1.6.3</span>
+        </div>
         <p>Build a clean, bootable Windows 11 ISO from official Microsoft media without Windows ADK, keeping Defender, Windows Update, and Microsoft Store intact.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://soimulauriu2.github.io/project-zero/">Open Project Zero site</a>
@@ -197,7 +217,10 @@
       </section>
 
       <section class="card">
-        <h2>Project Zero Control — Updater &amp; Tweak Manager</h2>
+        <div class="card-head">
+          <h2>Project Zero Control — Updater &amp; Tweak Manager</h2>
+          <span class="ver-pill" data-repo-ver="project-zero-control">v1.6.1</span>
+        </div>
         <p>In-place GitHub updates verified with SHA-256, update-resilient icon sync, live tint previews, and 30 reversible Windows 11 tweaks.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/SoimulAuriu2/project-zero-control/releases/latest">Latest release</a>
@@ -206,8 +229,11 @@
       </section>
 
       <section class="card">
-        <h2>ZERO AURA &mdash; Desktop Companion</h2>
-        <p>Optional, per-user Windows 11 desktop companion with zero explorer.exe DLL injection: frosted Floating Dock, Custom Start Menu, 9 widgets, and snapshot rollback.</p>
+        <div class="card-head">
+          <h2>ZERO AURA &mdash; Desktop Companion</h2>
+          <span class="ver-pill" data-repo-ver="project-zero-aura">v1.6.7</span>
+        </div>
+        <p>Optional, per-user Windows 11 desktop companion with zero explorer.exe DLL injection: frosted Floating Dock, Custom Start Menu, 18 widgets, and snapshot rollback.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://soimulauriu2.github.io/project-zero/#aura">Explore ZERO AURA</a>
           <a class="btn" href="https://github.com/SoimulAuriu2/project-zero-aura">GitHub</a>
@@ -220,5 +246,26 @@
       <span><a href="https://github.com/SoimulAuriu2">github.com/SoimulAuriu2</a></span>
     </footer>
   </main>
+  <script>
+    (function () {
+      if (typeof fetch !== 'function' || typeof AbortController !== 'function') return;
+      ['project-zero', 'project-zero-control', 'project-zero-aura'].forEach(function (repo) {
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, 3500);
+        fetch('https://api.github.com/repos/SoimulAuriu2/' + repo + '/releases/latest', {
+          signal: ctrl.signal,
+          headers: { Accept: 'application/vnd.github+json' }
+        })
+          .then(function (r) { if (!r.ok) throw new Error('status'); return r.json(); })
+          .then(function (rel) {
+            clearTimeout(timer);
+            if (rel && rel.tag_name) {
+              document.querySelectorAll('[data-repo-ver="' + repo + '"]').forEach(function (el) { el.textContent = rel.tag_name; });
+            }
+          })
+          .catch(function () { clearTimeout(timer); });
+      });
+    })();
+  </script>
 </body>
 </html>
